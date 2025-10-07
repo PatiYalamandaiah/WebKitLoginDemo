@@ -4,10 +4,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login Page</title>
 <style>
-  body { font-family: -apple-system; display: flex; justify-content: center; align-items: center; height: 100vh; }
-  form { border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 300px; }
-  input { width: 100%; padding: 8px; margin: 8px 0; border-radius: 5px; border: 1px solid #aaa; }
-  button { width: 100%; padding: 10px; border: none; background-color: #007aff; color: white; border-radius: 6px; }
+  body {
+    font-family: -apple-system;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8f8f8;
+  }
+  form {
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #007aff;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+  }
 </style>
 </head>
 <body>
@@ -22,14 +50,21 @@
     const form = document.getElementById('loginForm');
     form.addEventListener('submit', e => {
         e.preventDefault();
-        const credentials = {
-            username: document.getElementById('username').value,
-            password: document.getElementById('password').value
-        };
-        // Send data to Swift
-        window.webkit.messageHandlers.loginHandler.postMessage(credentials);
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        // 1️⃣ JavaScript alert — will trigger runJavaScriptAlertPanelWithMessage
+        alert("Attempting login for user: " + username);
+
+        // 2️⃣ JavaScript confirm — will trigger runJavaScriptConfirmPanelWithMessage
+        if (confirm("Are you sure you want to submit these credentials?")) {
+            // 3️⃣ Send data to Swift if user confirms
+            const credentials = { username, password };
+            window.webkit.messageHandlers.loginHandler.postMessage(credentials);
+        } else {
+            alert("Login cancelled by user.");
+        }
     });
   </script>
 </body>
 </html>
-
